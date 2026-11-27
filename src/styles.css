@@ -1357,6 +1357,12 @@ h2 {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+  .exec-callout-title span {
+    white-space: normal;
+  }
+  .exec-callout-sector-title {
+    white-space: normal;
+  }
   .exec-tooltip-wrapper {
     position: static;
     transform: none !important;
@@ -1366,6 +1372,26 @@ h2 {
   }
   .exec-tooltip-stem {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .exec-callout-item {
+    gap: 12px;
+  }
+  .exec-callout-icon-parallelogram {
+    width: 46px;
+    height: 44px;
+  }
+  .exec-callout-icon-parallelogram svg {
+    width: 22px;
+    height: 22px;
+  }
+  .exec-callout-title {
+    font-size: 17px;
+  }
+  .exec-callout-sector-title {
+    font-size: 16px;
   }
 }
 .exact-exec-carousel {
@@ -2330,22 +2356,31 @@ h2 {
 }
 
 @media (max-width: 580px) {
+  .bpc-stage {
+    height: 240px;
+  }
   .bpc-card.pos-center {
-    width: 92vw;
-    transform: translate(-50%, -50%) skewX(-10deg);
+    width: min(340px, calc(100vw - 48px));
+    height: 230px;
+    border: 1.5px solid #B8862D;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%) skewX(-8deg);
   }
   .bpc-card.pos-center .bpc-card-inner {
-    transform: skewX(10deg);
+    transform: skewX(8deg);
     padding: 16px 18px;
   }
   .bpc-card.pos-center .bpc-badge {
-    margin-left: 20px;
+    margin-left: 16px;
   }
   .bpc-card.pos-center .bpc-title {
-    margin-left: 14px;
+    margin-left: 12px;
+    font-size: 17px;
   }
   .bpc-card.pos-center .bpc-subtitle {
     margin-left: 10px;
+    font-size: 10.5px;
   }
   .bpc-card.pos-center .bpc-bullet-1 {
     margin-left: 6px;
@@ -2355,6 +2390,9 @@ h2 {
   }
   .bpc-card.pos-center .bpc-bullet-3 {
     margin-left: 0px;
+  }
+  .bpc-card.pos-center .bpc-bullets li {
+    font-size: 12.5px !important;
   }
   .bpc-card.pos-left,
   .bpc-card.pos-right {
@@ -3019,8 +3057,14 @@ h2 {
   }
 
   .draw {
+    position: relative;
     width: 100%;
-    opacity: 0.25;
+    margin-top: 32px;
+    opacity: 0.85;
+  }
+  .jar {
+    position: relative;
+    z-index: 2;
   }
 
   /* Flow / capabilities timeline */
