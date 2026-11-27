@@ -2595,10 +2595,10 @@ h2 {
   top: 0 !important;
   bottom: 0;
   height: auto !important;
-  width: 1.5px;
-  min-width: 1.5px;
-  max-width: 1.5px;
-  background: #B8862D;
+  width: 2px;
+  min-width: 2px;
+  max-width: 2px;
+  background: var(--gold2);
 }
 
 .contact-left-col h2 {
