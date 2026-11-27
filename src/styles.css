@@ -1017,6 +1017,19 @@ h2 {
   filter: blur(0px);
   opacity: 1;
   transition: filter 0.25s ease, opacity 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  user-select: none;
+}
+
+.exec-callout-item:focus,
+.exec-callout-item:active,
+.exec-callout-item:focus-visible,
+.exec-callout-item *:focus,
+.exec-callout-item *:active {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  user-select: none;
 }
 
 /* 2. Icon Badge Alignment: Center icon in slanted parallelogram beige container (#F0E4D2) */
@@ -3247,6 +3260,11 @@ h2 {
   }
 
   /* Contact layout */
+  .contact-editorial {
+    padding: clamp(56px, 9vw, 90px) 6vw clamp(56px, 9vw, 90px) max(6vw, 42px);
+    min-height: auto;
+  }
+
   .contact-editorial-grid {
     grid-template-columns: 1fr;
     gap: 36px;
