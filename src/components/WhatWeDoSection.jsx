@@ -3,18 +3,21 @@ import React from 'react';
 export default function WhatWeDoSection({ t }) {
   return (
     <section id="what" className="dark">
-      <div className="sec-line" aria-hidden="true" />
-      <h2 className="dsp">
-        <span className="ln">
-          <span>{t.wh1}</span>
-        </span>
-        <span className="ln">
-          <span>{t.wh2}</span>
-        </span>
-      </h2>
-      <p className="lead" style={{ marginTop: '22px', color: '#d9d4c8' }}>
-        {t.wp}
-      </p>
+      <div className="sec-header-wrap">
+        <div className="sec-line" aria-hidden="true" />
+        <div className="lbl">{t?.n2 || 'WHAT WE DO'}</div>
+        <h2 className="dsp" style={{ marginTop: '14px' }}>
+          <span className="ln">
+            <span>{t.wh1}</span>
+          </span>
+          <span className="ln">
+            <span>{t.wh2}</span>
+          </span>
+        </h2>
+        <p className="lead" style={{ marginTop: '22px', color: '#d9d4c8' }}>
+          {t.wp}
+        </p>
+      </div>
 
       {/* 5 Capabilities Flow Rail */}
       <div className="flow" id="flow">

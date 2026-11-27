@@ -1394,12 +1394,29 @@ h2 {
   .exec-callouts-wrap {
     width: 100%;
     margin-top: 32px;
-    gap: 36px;
+    margin-left: 0;
+    padding-left: 0;
+    gap: 32px;
+  }
+  .exec-callouts-row,
+  .exec-sectors-row {
+    gap: 32px;
+    width: 100%;
+    margin-left: 0;
+    padding-left: 0;
   }
   .exec-callout-item {
+    flex-wrap: wrap;
+    align-items: flex-end;
     gap: 12px;
     width: 100%;
     max-width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .exec-callout-badge-slot {
+    flex-shrink: 0;
+    order: 1;
   }
   .exec-callout-icon-parallelogram {
     width: 46px;
@@ -1413,16 +1430,42 @@ h2 {
   .exec-callout-body {
     flex: 1;
     min-width: 0;
-    width: 100%;
+    order: 2;
   }
   .exec-callout-title {
     font-size: 17px;
+  }
+  .exec-callout-title span,
+  .exec-callout-sector-title {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
   .exec-callout-sector-title {
     font-size: 16px;
   }
   .exec-circuit-track {
     width: 100%;
+  }
+  .exec-tooltip-wrapper {
+    order: 3;
+    position: static;
+    width: 100% !important;
+    margin-top: 12px;
+    margin-bottom: 0;
+    left: 0;
+    display: none;
+    pointer-events: auto;
+  }
+  .exec-callout-item.is-hovered .exec-tooltip-wrapper,
+  .exec-callout-item:focus .exec-tooltip-wrapper {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: none !important;
+  }
+  .exec-tooltip-stem {
+    display: none;
   }
 }
 .exact-exec-carousel {
@@ -2523,10 +2566,26 @@ h2 {
 }
 
 .contact-left-col {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 360px;
+  justify-content: flex-start;
+}
+
+.sec-header-wrap {
+  position: relative;
+}
+
+.sec-header-wrap .sec-line {
+  position: absolute;
+  left: calc(clamp(20px, 3.8vw, 54px) - max(8vw, 70px));
+  top: 0 !important;
+  bottom: 0;
+  height: auto !important;
+  width: 1.5px;
+  min-width: 1.5px;
+  max-width: 1.5px;
+  background: #B8862D;
 }
 
 .contact-left-col h2 {
@@ -2544,7 +2603,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: clamp(36px, 6vh, 60px);
+  margin-top: 36px;
 }
 
 .social-icon-btn {
@@ -3057,10 +3116,16 @@ h2 {
   #about .sec-line,
   #what .sec-line,
   #execution .sec-line,
-  #partners .sec-line,
-  #contact .sec-line {
+  #partners .sec-line {
     top: clamp(56px, 9vw, 90px);
     height: 160px;
+  }
+
+  .sec-header-wrap .sec-line {
+    left: calc(clamp(14px, 3vw, 24px) - max(6vw, 42px));
+    top: 0 !important;
+    bottom: 0;
+    height: auto !important;
   }
 
   .hero-content .sec-line {

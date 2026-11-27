@@ -35,12 +35,11 @@ export default function ContactSection({
 
   return (
     <section id="contact" className="contact-editorial">
-      <div className="sec-line" aria-hidden="true" />
-
       <div className="contact-editorial-grid">
         {/* Left Column: Label, Heading in site font (Unbounded), lead & direct contact icons */}
         <div className="contact-left-col">
-          <div>
+          <div className="sec-header-wrap">
+            <div className="sec-line" aria-hidden="true" />
             <div className="lbl">{t.n4}</div>
             <h2 className="dsp" style={{ marginTop: '14px' }}>
               <span className="ln">

@@ -8,6 +8,7 @@ export default function ExecutionCallouts({ t, activeTooltip: propActiveTooltip,
 
   const handleMouseEnter = (key) => setActiveTooltip(key);
   const handleMouseLeave = () => setActiveTooltip(null);
+  const handleToggle = (key) => setActiveTooltip((prev) => (prev === key ? null : key));
 
   return (
     <div className={`exec-callouts-wrap ${activeTooltip ? 'has-active-focus' : ''}`}>
@@ -18,6 +19,7 @@ export default function ExecutionCallouts({ t, activeTooltip: propActiveTooltip,
           className={`exec-callout-item ${activeTooltip === 'pillar-inhouse' ? 'is-hovered' : ''}`}
           onMouseEnter={() => handleMouseEnter('pillar-inhouse')}
           onMouseLeave={handleMouseLeave}
+          onClick={() => handleToggle('pillar-inhouse')}
           tabIndex={0}
           onFocus={() => handleMouseEnter('pillar-inhouse')}
           onBlur={handleMouseLeave}
@@ -84,6 +86,7 @@ export default function ExecutionCallouts({ t, activeTooltip: propActiveTooltip,
           className={`exec-callout-item ${activeTooltip === 'pillar-epc' ? 'is-hovered' : ''}`}
           onMouseEnter={() => handleMouseEnter('pillar-epc')}
           onMouseLeave={handleMouseLeave}
+          onClick={() => handleToggle('pillar-epc')}
           tabIndex={0}
           onFocus={() => handleMouseEnter('pillar-epc')}
           onBlur={handleMouseLeave}
@@ -149,6 +152,7 @@ export default function ExecutionCallouts({ t, activeTooltip: propActiveTooltip,
             className={`exec-callout-item sector-item ${activeTooltip === 'sec-gov' ? 'is-hovered' : ''}`}
             onMouseEnter={() => handleMouseEnter('sec-gov')}
             onMouseLeave={handleMouseLeave}
+            onClick={() => handleToggle('sec-gov')}
             tabIndex={0}
             onFocus={() => handleMouseEnter('sec-gov')}
             onBlur={handleMouseLeave}
@@ -201,6 +205,7 @@ export default function ExecutionCallouts({ t, activeTooltip: propActiveTooltip,
             className={`exec-callout-item sector-item ${activeTooltip === 'sec-semigov' ? 'is-hovered' : ''}`}
             onMouseEnter={() => handleMouseEnter('sec-semigov')}
             onMouseLeave={handleMouseLeave}
+            onClick={() => handleToggle('sec-semigov')}
             tabIndex={0}
             onFocus={() => handleMouseEnter('sec-semigov')}
             onBlur={handleMouseLeave}
@@ -248,6 +253,7 @@ export default function ExecutionCallouts({ t, activeTooltip: propActiveTooltip,
             className={`exec-callout-item sector-item ${activeTooltip === 'sec-private' ? 'is-hovered' : ''}`}
             onMouseEnter={() => handleMouseEnter('sec-private')}
             onMouseLeave={handleMouseLeave}
+            onClick={() => handleToggle('sec-private')}
             tabIndex={0}
             onFocus={() => handleMouseEnter('sec-private')}
             onBlur={handleMouseLeave}
