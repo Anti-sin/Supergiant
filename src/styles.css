@@ -20,6 +20,8 @@
 
 /* Hide default browser scrollbar gutter completely so website spans 100% edge-to-edge */
 html {
+  overflow-x: hidden;
+  max-width: 100vw;
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
   scrollbar-width: none;
@@ -76,6 +78,8 @@ body::-webkit-scrollbar {
 
 body {
   margin: 0;
+  overflow-x: hidden;
+  max-width: 100vw;
   background: var(--cream);
   color: var(--ink);
   font: 400 17px/1.6 var(--b)
@@ -1345,10 +1349,20 @@ h2 {
 }
 
 @media (max-width: 1024px) {
+  .exec-callouts-wrap {
+    width: 100%;
+    margin-top: 36px;
+  }
   .exec-callouts-row {
     flex-direction: column;
     align-items: stretch;
     gap: 32px;
+    width: 100%;
+  }
+  .exec-callout-item {
+    width: 100%;
+    max-width: 100%;
+    align-items: flex-end;
   }
   .exec-callouts-diag-divider {
     display: none;
@@ -1356,6 +1370,7 @@ h2 {
   .exec-sectors-row {
     grid-template-columns: 1fr;
     gap: 28px;
+    width: 100%;
   }
   .exec-callout-title span {
     white-space: normal;
@@ -1376,22 +1391,38 @@ h2 {
 }
 
 @media (max-width: 768px) {
+  .exec-callouts-wrap {
+    width: 100%;
+    margin-top: 32px;
+    gap: 36px;
+  }
   .exec-callout-item {
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
   }
   .exec-callout-icon-parallelogram {
     width: 46px;
     height: 44px;
+    flex-shrink: 0;
   }
   .exec-callout-icon-parallelogram svg {
     width: 22px;
     height: 22px;
+  }
+  .exec-callout-body {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
   }
   .exec-callout-title {
     font-size: 17px;
   }
   .exec-callout-sector-title {
     font-size: 16px;
+  }
+  .exec-circuit-track {
+    width: 100%;
   }
 }
 .exact-exec-carousel {
@@ -2322,7 +2353,7 @@ h2 {
   .bpc-stage {
     height: 245px;
     max-width: 100%;
-    overflow: hidden;
+    overflow: visible;
   }
   .bpc-card.pos-center {
     width: min(340px, 84vw);
@@ -2358,28 +2389,29 @@ h2 {
 @media (max-width: 580px) {
   .bpc-stage {
     height: 240px;
+    overflow: visible;
   }
   .bpc-card.pos-center {
-    width: min(340px, calc(100vw - 48px));
+    width: min(320px, calc(100vw - 44px));
     height: 230px;
     border: 1.5px solid #B8862D;
     border-radius: 6px;
     box-sizing: border-box;
-    transform: translate(-50%, -50%) skewX(-8deg);
+    transform: translate(-50%, -50%) skewX(-6deg);
   }
   .bpc-card.pos-center .bpc-card-inner {
-    transform: skewX(8deg);
+    transform: skewX(6deg);
     padding: 16px 18px;
   }
   .bpc-card.pos-center .bpc-badge {
-    margin-left: 16px;
+    margin-left: 14px;
   }
   .bpc-card.pos-center .bpc-title {
-    margin-left: 12px;
+    margin-left: 10px;
     font-size: 17px;
   }
   .bpc-card.pos-center .bpc-subtitle {
-    margin-left: 10px;
+    margin-left: 8px;
     font-size: 10.5px;
   }
   .bpc-card.pos-center .bpc-bullet-1 {
@@ -3017,11 +3049,23 @@ h2 {
   }
 
   .sec-line {
-    left: clamp(12px, 2.5vw, 24px);
+    left: clamp(14px, 3vw, 24px);
+    top: clamp(56px, 9vw, 90px);
+    height: 160px;
+  }
+
+  #about .sec-line,
+  #what .sec-line,
+  #execution .sec-line,
+  #partners .sec-line,
+  #contact .sec-line {
+    top: clamp(56px, 9vw, 90px);
+    height: 160px;
   }
 
   .hero-content .sec-line {
-    left: calc(-1 * clamp(12px, 2.5vw, 24px));
+    left: calc(-1 * clamp(14px, 3vw, 24px));
+    height: 140px;
   }
 
   /* Hero adjustments */
