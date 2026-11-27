@@ -19,9 +19,9 @@ export default function AboutSection({ t, stat1Ref, stat2Ref, stat3Ref }) {
       <div className="stats">
         <div className="stat">
           <div className="num">
-            <span ref={stat1Ref}>0</span> MW
+            <span ref={stat3Ref}>0</span> GW+
           </div>
-          <p>{t.s1}</p>
+          <p>{t.s3}</p>
         </div>
         <div className="stat">
           <div className="num">
@@ -31,9 +31,9 @@ export default function AboutSection({ t, stat1Ref, stat2Ref, stat3Ref }) {
         </div>
         <div className="stat">
           <div className="num">
-            <span ref={stat3Ref}>0</span> GW+
+            <span ref={stat1Ref}>0</span> MW
           </div>
-          <p>{t.s3}</p>
+          <p>{t.s1}</p>
         </div>
       </div>
       <p className="jar">{t.jar}</p>

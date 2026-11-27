@@ -126,7 +126,7 @@ function App() {
       });
 
       // Numbers count up
-      const animateNumber = (ref, target) => {
+      const animateNumber = (ref, target, duration = 1.6) => {
         if (!ref) return;
         const obj = { val: 0 };
         ScrollTrigger.create({
@@ -136,7 +136,7 @@ function App() {
           onEnter: () =>
             gsap.to(obj, {
               val: target,
-              duration: 1.6,
+              duration,
               ease: 'power2.out',
               onUpdate: () => {
                 ref.textContent = Math.round(obj.val);
@@ -144,9 +144,9 @@ function App() {
             })
         });
       };
-      animateNumber(stat1Ref.current, 500);
-      animateNumber(stat2Ref.current, 300);
-      animateNumber(stat3Ref.current, 2);
+      animateNumber(stat1Ref.current, 500, 2.67);
+      animateNumber(stat2Ref.current, 300, 1.6);
+      animateNumber(stat3Ref.current, 2, 1.0);
 
       gsap.from('.node', {
         opacity: 0,
