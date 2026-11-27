@@ -148,19 +148,6 @@ function App() {
       animateNumber(stat2Ref.current, 300);
       animateNumber(stat3Ref.current, 2);
 
-      // Flow line fills
-      const mob = innerWidth <= 860;
-      gsap.to('#ri', {
-        [mob ? 'height' : 'width']: '100%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#flow',
-          start: 'top 75%',
-          end: 'bottom 60%',
-          scrub: true
-        }
-      });
-
       gsap.from('.node', {
         opacity: 0,
         y: 20,
