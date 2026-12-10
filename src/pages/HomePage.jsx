@@ -225,10 +225,12 @@ export default function HomePage({ lang }) {
           </div>
 
           <div className="spc-lifecycle-grid">
-            <div className="spc-lifecycle-line" aria-hidden="true" />
             {engagementSteps.map((step) => (
               <div key={step.label} className="spc-lifecycle-col">
-                <span className="spc-lifecycle-node" aria-hidden="true" />
+                <div className="spc-lifecycle-node-row">
+                  <span className="spc-lifecycle-node" aria-hidden="true" />
+                  <span className="spc-lifecycle-connector" aria-hidden="true" />
+                </div>
                 <h3 className="spc-lifecycle-title">{step.label}</h3>
                 <p className="spc-lifecycle-desc">{step.note}</p>
                 <Link to={step.to} className="spc-studio-cta">

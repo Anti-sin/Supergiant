@@ -6923,3 +6923,57 @@ main.spc-page {
   padding-bottom: 0;
   margin-left: 0;
 }
+
+/* ==========================================================================
+   Dynamic Flexbox Node-to-Node Lifecycle Track (Zero Hardcoded Widths)
+   ========================================================================== */
+.spc-lifecycle-grid {
+  padding-top: 0;
+}
+
+.spc-lifecycle-node-row {
+  display: flex;
+  align-items: center;
+  width: calc(100% + 32px);
+  margin-bottom: 16px;
+}
+
+.spc-lifecycle-node {
+  position: static;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.spc-lifecycle-connector {
+  flex: 1;
+  height: 1.5px;
+  background-color: var(--accent-gold);
+}
+
+.spc-lifecycle-col:last-child .spc-lifecycle-connector {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .spc-lifecycle-grid {
+    padding-left: 24px;
+  }
+
+  .spc-lifecycle-node-row {
+    position: absolute;
+    top: 6px;
+    bottom: -28px;
+    left: -24px;
+    width: 12px;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .spc-lifecycle-connector {
+    width: 1.5px;
+    height: auto;
+    flex: 1;
+  }
+}
