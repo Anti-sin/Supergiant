@@ -100,57 +100,40 @@ export default function InnerPage({
     return (
       <main className="spc-page">
         <div className="spc-container">
-          <div className={imageSrc ? 'spc-about-intro-grid' : ''}>
-            <div className="spc-page-header" style={{ marginBottom: 0 }}>
-              <p className="spc-page-eyebrow">{isHi ? 'हमारे बारे में' : 'About SPC'}</p>
-              <h1>
-                {isHi
-                  ? 'Supergiant Power Corporation के बारे में'
-                  : 'About Supergiant Power Corporation'}
-              </h1>
-              <p>
-                {isHi
-                  ? 'Supergiant Power Corporation Private Limited, Supergiant Group के भीतर ऊर्जा व्यवसाय है। हमारा कार्य सौर उपकरण वितरण, सोलर एसेट्स का संचालन और रखरखाव, बैटरी ऊर्जा भंडारण और टर्नकी सोलर प्रोजेक्ट डिलीवरी को कवर करता है।'
-                  : 'Supergiant Power Corporation Private Limited is the energy business within Supergiant Group. Our work covers solar equipment distribution, operations and maintenance of solar assets, battery energy storage and turnkey solar project delivery.'}
-              </p>
-              <p style={{ marginBottom: 0 }}>
-                {isHi
-                  ? 'हम वाणिज्यिक और औद्योगिक ग्राहकों, डेवलपर्स, EPC ठेकेदारों, इंस्टॉलर्स और एसेट मालिकों के साथ काम करते हैं। ग्राहक हमसे पूर्ण सोलर प्रोजेक्ट डिलीवर करने, अपने इंस्टॉलेशन के लिए उपकरण लेने या मौजूदा प्लांट के संचालन और रखरखाव के लिए जुड़ सकते हैं।'
-                  : 'We work with commercial and industrial customers, developers, EPC contractors, installers and asset owners. A customer may engage us to deliver a complete solar project, source equipment for their own installation or take on agreed operating and maintenance responsibilities for an existing plant.'}
-              </p>
-            </div>
-
-            {imageSrc && (
-              <div className="spc-about-visual">
-                <div className="spc-about-img-frame">
-                  <img
-                    src={imageSrc}
-                    loading="lazy"
-                    decoding="async"
-                    alt={imageCaption || 'Supergiant Power Corporation'}
-                  />
-                </div>
-                {imageCaption && <p className="spc-about-caption">{imageCaption}</p>}
-              </div>
-            )}
+          <div className="spc-page-header" style={{ marginBottom: 0 }}>
+            <p className="spc-page-eyebrow">{isHi ? 'हमारे बारे में' : 'About SPC'}</p>
+            <h1>
+              {isHi
+                ? 'Supergiant Power Corporation के बारे में'
+                : 'About Supergiant Power Corporation'}
+            </h1>
+            <p style={{ maxWidth: '78ch' }}>
+              {isHi
+                ? 'Supergiant Power Corporation Private Limited, Supergiant Group के भीतर ऊर्जा व्यवसाय है। हमारा कार्य सौर उपकरण वितरण, सोलर एसेट्स का संचालन और रखरखाव, बैटरी ऊर्जा भंडारण और टर्नकी सोलर प्रोजेक्ट डिलीवरी को कवर करता है।'
+                : 'Supergiant Power Corporation Private Limited is the energy business within Supergiant Group. Our work covers solar equipment distribution, operations and maintenance of solar assets, battery energy storage and turnkey solar project delivery.'}
+            </p>
+            <p style={{ maxWidth: '78ch', marginBottom: 0 }}>
+              {isHi
+                ? 'हम वाणिज्यिक और औद्योगिक ग्राहकों, डेवलपर्स, EPC ठेकेदारों, इंस्टॉलर्स और एसेट मालिकों के साथ काम करते हैं। ग्राहक हमसे पूर्ण सोलर प्रोजेक्ट डिलीवर करने, अपने इंस्टॉलेशन के लिए उपकरण लेने या मौजूदा प्लांट के संचालन और रखरखाव के लिए जुड़ सकते हैं।'
+                : 'We work with commercial and industrial customers, developers, EPC contractors, installers and asset owners. A customer may engage us to deliver a complete solar project, source equipment for their own installation or take on agreed operating and maintenance responsibilities for an existing plant.'}
+            </p>
           </div>
 
           <section className="spc-about-how">
             <h2>{isHi ? 'हम कैसे काम करते हैं' : 'How we work'}</h2>
-            <div className="spc-about-steps-wrap">
-              <div className="spc-about-steps-line" aria-hidden="true" />
-              <div className="spc-about-steps-grid">
-                {steps.map((step) => (
-                  <div key={step.num} className="spc-about-step">
-                    <div className="spc-about-step-badge">{step.num}</div>
-                    <h3>{step.title}</h3>
-                    <p>{step.desc}</p>
+            <div className="spc-about-editorial-grid">
+              {steps.map((step) => (
+                <div key={step.num} className="spc-about-editorial-cell">
+                  <div className="spc-solution-num" style={{ marginBottom: '10px' }}>
+                    {step.num}
                   </div>
-                ))}
-              </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </div>
+              ))}
             </div>
 
-            <div style={{ marginTop: '40px' }}>
+            <div style={{ marginTop: '36px' }}>
               <Link to={`${prefix}/contact`} className="spc-cta-btn">
                 {isHi ? 'SPC से संपर्क करें' : 'Contact SPC'}
               </Link>

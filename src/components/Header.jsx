@@ -12,22 +12,8 @@ export default function Header({ lang }) {
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const dropdownRef = useRef(null);
   const closeTimerRef = useRef(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY || 0;
-      setIsScrolled(y > 40);
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const openMenu = () => {
     if (closeTimerRef.current) {
@@ -112,7 +98,7 @@ export default function Header({ lang }) {
   };
 
   return (
-    <header className={`spc-header ${isScrolled ? 'is-scrolled' : ''}`}>
+    <header className="spc-header">
       <div className="spc-container spc-header-inner">
         <Link to={prefix || '/'} className="spc-logo-link" aria-label="Supergiant Power Corporation">
           <BrandLogo variant="light" />
@@ -267,11 +253,6 @@ export default function Header({ lang }) {
           </div>
         </div>
       )}
-      <div
-        className="spc-header-progress"
-        style={{ transform: `scaleX(${scrollProgress})` }}
-        aria-hidden="true"
-      />
     </header>
   );
 }

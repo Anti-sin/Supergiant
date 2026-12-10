@@ -6807,3 +6807,119 @@ a.spc-arch-cta-link:hover .spc-arch-cta-arrow {
 .spc-brand-emblem {
   overflow: visible;
 }
+
+/* ==========================================================================
+   Fixed Global Header & Main Top Offset
+   ========================================================================== */
+.spc-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 90;
+}
+
+main {
+  padding-top: 72px;
+}
+
+main.spc-page {
+  padding-top: 136px;
+}
+
+/* Steady 72px Fixed Header (Zero Scroll Shift, No Progress Bar) */
+.spc-header.is-scrolled .spc-header-inner,
+.spc-header-inner {
+  min-height: 72px;
+}
+
+.spc-header-progress {
+  display: none;
+}
+
+/* Trim .spc-lifecycle-line on Desktop to terminate dead-center at Dot 3 */
+@media (min-width: 768px) {
+  .spc-lifecycle-line {
+    left: 6px;
+    right: auto;
+    width: calc(66.666% + 11px);
+  }
+}
+
+/* ==========================================================================
+   About SPC — Two-Column Editorial Sequence (Matching Contact Page)
+   ========================================================================== */
+.spc-about-split-list {
+  border-top: 1px solid var(--border-line);
+}
+
+.spc-about-split-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-line);
+}
+
+.spc-about-split-item h3 {
+  margin: 0 0 6px;
+}
+
+.spc-about-split-item p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   About SPC — Single-Column Header & Borderless 3-Column Editorial Grid
+   ========================================================================== */
+.spc-about-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-line);
+  border-top: 1px solid var(--border-line);
+  border-bottom: 1px solid var(--border-line);
+}
+
+.spc-about-editorial-cell {
+  background: var(--bg-paper);
+  padding: 28px 24px 28px 0;
+}
+
+.spc-about-editorial-cell:not(:first-child) {
+  padding-left: 24px;
+}
+
+.spc-about-editorial-cell h3 {
+  margin: 0 0 8px;
+}
+
+.spc-about-editorial-cell p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .spc-about-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+  .spc-about-editorial-cell,
+  .spc-about-editorial-cell:not(:first-child) {
+    padding: 24px 0;
+  }
+}
+
+/* Align .spc-about-how flush with .spc-container (override legacy section padding) */
+.spc-about-how {
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+  margin-left: 0;
+}
