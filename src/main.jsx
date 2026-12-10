@@ -1,231 +1,233 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import './styles.css';
 
-import { translations } from './data/translations';
 import Header from './components/Header';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import WhatWeDoSection from './components/WhatWeDoSection';
-import ExecutionSection from './components/ExecutionSection';
-import PartnersSection from './components/PartnersSection';
-import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingScrollbar from './components/FloatingScrollbar';
+import HomePage from './pages/HomePage';
+import InnerPage from './pages/InnerPage';
 
-gsap.registerPlugin(ScrollTrigger);
-
-function App() {
-  const [lang, setLang] = useState(() => {
-    try {
-      return localStorage.getItem('sg-lang') || 'en';
-    } catch {
-      return 'en';
+const SEO_META = {
+  '/': {
+    en: {
+      title: 'Supergiant Power Corporation – Solar Distribution, O&M, BESS & EPC',
+      description: 'Explore solar equipment distribution, O&M and asset management, battery energy storage and turnkey solar EPC from Supergiant Power Corporation.'
+    },
+    hi: {
+      title: 'सुपरजायंट पावर कॉर्पोरेशन – सौर उपकरण वितरण, O&M, BESS और EPC',
+      description: 'Supergiant Power Corporation से सौर उपकरण वितरण, O&M और एसेट प्रबंधन, बैटरी ऊर्जा भंडारण और टर्नकी सौर EPC समाधान देखें।'
     }
-  });
+  },
+  '/about': {
+    en: {
+      title: 'About Supergiant Power Corporation',
+      description: 'Meet the energy business within Supergiant Group, working across solar equipment distribution, O&M and asset management, battery storage and solar EPC.'
+    },
+    hi: {
+      title: 'Supergiant Power Corporation के बारे में',
+      description: 'Supergiant Group के ऊर्जा व्यवसाय से मिलें, जो सौर उपकरण वितरण, O&M और एसेट प्रबंधन, बैटरी भंडारण और सौर EPC में कार्यरत है।'
+    }
+  },
+  '/solar-distribution': {
+    en: {
+      title: 'Solar Panels, Inverters & Rooftop Kits – Supergiant Power Corporation',
+      description: 'Request a quote for solar modules, inverters, mounting structures or rooftop kits for your installation or procurement package.'
+    },
+    hi: {
+      title: 'सोलर पैनल, इनवर्टर और रूफटॉप किट – Supergiant Power Corporation',
+      description: 'अपने इंस्टॉलेशन या प्रोक्योरमेंट पैकेज के लिए सोलर मॉड्यूल, इनवर्टर, माउंटिंग स्ट्रक्चर या रूफटॉप किट के लिए कोटेशन का अनुरोध करें।'
+    }
+  },
+  '/solar-asset-management': {
+    en: {
+      title: 'Solar O&M & Asset Management – Supergiant Power Corporation',
+      description: 'Enquire about solar plant monitoring, preventive maintenance, module cleaning, fault response and performance reporting.'
+    },
+    hi: {
+      title: 'सौर O&M और एसेट प्रबंधन – Supergiant Power Corporation',
+      description: 'सोलर प्लांट मॉनिटरिंग, प्रिवेंटिव मेंटेनेंस, मॉड्यूल क्लीनिंग, फॉल्ट रिस्पॉन्स और परफॉर्मेंस रिपोर्टिंग के लिए पूछताछ करें।'
+    }
+  },
+  '/battery-energy-storage': {
+    en: {
+      title: 'Battery Energy Storage Systems – Supergiant Power Corporation',
+      description: 'Discuss battery storage requirements for renewable integration, industrial facilities and grid-scale projects.'
+    },
+    hi: {
+      title: 'बैटरी ऊर्जा भंडारण प्रणाली – Supergiant Power Corporation',
+      description: 'रिन्यूएबल इंटीग्रेशन, औद्योगिक सुविधाओं और ग्रिड-स्केल परियोजनाओं के लिए बैटरी ऊर्जा भंडारण आवश्यकताओं पर चर्चा करें।'
+    }
+  },
+  '/solar-epc': {
+    en: {
+      title: 'Solar EPC & Turnkey Projects – Supergiant Power Corporation',
+      description: 'Discuss commercial rooftop or ground-mounted solar, from assessment and engineering through installation and commissioning.'
+    },
+    hi: {
+      title: 'सौर ईपीसी और टर्नकी परियोजनाएँ – Supergiant Power Corporation',
+      description: 'मूल्यांकन और इंजीनियरिंग से लेकर इंस्टॉलेशन और कमीशनिंग तक कमर्शियल रूफटॉप या ग्राउंड-माउंटेड सोलर पर चर्चा करें।'
+    }
+  },
+  '/contact': {
+    en: {
+      title: 'Contact Supergiant Power Corporation',
+      description: 'Contact SPC for equipment supply, plant O&M, battery storage, solar EPC or power trading.'
+    },
+    hi: {
+      title: 'Supergiant Power Corporation से संपर्क करें',
+      description: 'उपकरण आपूर्ति, प्लांट O&M, बैटरी भंडारण, सौर EPC या पावर ट्रेडिंग के लिए SPC से संपर्क करें।'
+    }
+  },
+  '/privacy': {
+    en: {
+      title: 'Privacy Policy – Supergiant Power Corporation',
+      description: 'Read the privacy policy for Supergiant Power Corporation Private Limited.'
+    },
+    hi: {
+      title: 'गोपनीयता नीति – Supergiant Power Corporation',
+      description: 'Supergiant Power Corporation Private Limited की गोपनीयता नीति पढ़ें।'
+    }
+  }
+};
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function AppShell() {
+  const location = useLocation();
+  const lang = location.pathname.startsWith('/hi') ? 'hi' : 'en';
 
   const [isSent, setIsSent] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     company: '',
-    interest: 'Solar Equipment Supply',
-    message: ''
+    location: '',
+    bessMw: '',
+    bessMwh: '',
+    interest: 'Solar Distribution',
+    message: '',
+    attachmentName: ''
   });
-
-  const stat1Ref = useRef(null);
-  const stat2Ref = useRef(null);
-  const stat3Ref = useRef(null);
-
-  const t = translations[lang] || translations.en;
-
-  const handleLangChange = (l) => {
-    setLang(l);
-    try {
-      localStorage.setItem('sg-lang', l);
-    } catch {}
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.classList.toggle('dev', lang !== 'en');
-  }, [lang]);
-
-  useEffect(() => {
-    const rm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if (rm) {
-      if (stat1Ref.current) stat1Ref.current.textContent = '500';
-      if (stat2Ref.current) stat2Ref.current.textContent = '300';
-      if (stat3Ref.current) stat3Ref.current.textContent = '2';
-      const ri = document.getElementById('ri');
-      if (ri) ri.style.cssText = 'width:100%;height:100%';
-      return;
+    if (lang === 'hi') {
+      document.documentElement.classList.add('dev');
+    } else {
+      document.documentElement.classList.remove('dev');
     }
 
-    const ctx = gsap.context(() => {
-      // Hero reveal
-      gsap.from('#hero .ln > span', {
-        yPercent: 110,
-        duration: 0.9,
-        ease: 'expo.out',
-        stagger: 0.12,
-        delay: 0.15
-      });
-      gsap.from('#hero p, #hero .row, #hero .tags', {
-        opacity: 0,
-        y: 16,
-        duration: 0.8,
-        stagger: 0.12,
-        delay: 0.7,
-        ease: 'power3.out'
-      });
+    const basePath = location.pathname.replace(/^\/hi(?=\/|$)/, '') || '/';
+    const meta = (SEO_META[basePath] || SEO_META['/'])[lang];
+    if (meta) {
+      document.title = meta.title;
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl) descEl.setAttribute('content', meta.description);
+    }
 
-      // Tower structure slide-in
-      gsap.fromTo(
-        '#draw',
-        { x: '18%', opacity: 0 },
-        {
-          x: '0%',
-          opacity: 0.85,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '#about',
-            start: 'top 75%',
-            end: 'bottom 40%',
-            scrub: 1
-          }
-        }
-      );
+    const origin = 'https://supergiantpower.com';
+    const enHref = `${origin}${basePath}`;
+    const hiHref = `${origin}${basePath === '/' ? '/hi' : `/hi${basePath}`}`;
 
-      // Section headlines reveal
-      document.querySelectorAll('section:not(#hero) h2 .ln > span').forEach((s) => {
-        gsap.from(s, {
-          yPercent: 110,
-          duration: 0.8,
-          ease: 'expo.out',
-          scrollTrigger: {
-            trigger: s,
-            start: 'top 88%',
-            once: true
-          }
-        });
-      });
+    let altEn = document.querySelector('link[rel="alternate"][hreflang="en"]');
+    if (!altEn) {
+      altEn = document.createElement('link');
+      altEn.rel = 'alternate';
+      altEn.hreflang = 'en';
+      document.head.appendChild(altEn);
+    }
+    altEn.href = enHref;
 
-      // Numbers count up
-      const animateNumber = (ref, target, duration = 1.6) => {
-        if (!ref) return;
-        const obj = { val: 0 };
-        ScrollTrigger.create({
-          trigger: ref,
-          start: 'top 85%',
-          once: true,
-          onEnter: () =>
-            gsap.to(obj, {
-              val: target,
-              duration,
-              ease: 'power2.out',
-              onUpdate: () => {
-                ref.textContent = Math.round(obj.val);
-              }
-            })
-        });
-      };
-      animateNumber(stat1Ref.current, 500, 2.67);
-      animateNumber(stat2Ref.current, 300, 1.6);
-      animateNumber(stat3Ref.current, 2, 1.0);
+    let altHi = document.querySelector('link[rel="alternate"][hreflang="hi"]');
+    if (!altHi) {
+      altHi = document.createElement('link');
+      altHi.rel = 'alternate';
+      altHi.hreflang = 'hi';
+      document.head.appendChild(altHi);
+    }
+    altHi.href = hiHref;
+  }, [lang, location.pathname]);
 
-      gsap.from('.node', {
-        opacity: 0,
-        y: 20,
-        duration: 0.7,
-        stagger: 0.15,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#flow',
-          start: 'top 80%',
-          once: true
-        }
-      });
-    });
-
-    return () => ctx.revert();
-  }, []);
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSent(true);
-    }, 600);
-  };
-
-  const getWhatsAppLink = () => {
-    const text = encodeURIComponent(
-      `Hello Supergiant Power team, my name is ${formData.name || 'there'}${formData.company ? ' from ' + formData.company : ''}. I am inquiring regarding ${formData.interest} - ${formData.message || 'project quotation & supply details'}.`
-    );
-    return `https://wa.me/919876543210?text=${text}`;
-  };
+  const homeElement = <HomePage lang={lang} />;
 
   return (
     <>
-      <Header
-        scrolled={scrolled}
-        lang={lang}
-        onLangChange={handleLangChange}
-        t={t}
-      />
+      <Header lang={lang} />
 
-      <main>
-        <HeroSection t={t} />
-
-        <AboutSection
-          t={t}
-          stat1Ref={stat1Ref}
-          stat2Ref={stat2Ref}
-          stat3Ref={stat3Ref}
+      <Routes>
+        <Route path="/" element={homeElement} />
+        <Route path="/hi" element={homeElement} />
+        <Route path="/about" element={<InnerPage pageKey="about" lang="en" />} />
+        <Route path="/hi/about" element={<InnerPage pageKey="about" lang="hi" />} />
+        <Route path="/solar-distribution" element={<InnerPage pageKey="solar-distribution" lang="en" />} />
+        <Route path="/hi/solar-distribution" element={<InnerPage pageKey="solar-distribution" lang="hi" />} />
+        <Route path="/solar-asset-management" element={<InnerPage pageKey="solar-asset-management" lang="en" />} />
+        <Route path="/hi/solar-asset-management" element={<InnerPage pageKey="solar-asset-management" lang="hi" />} />
+        <Route path="/battery-energy-storage" element={<InnerPage pageKey="battery-energy-storage" lang="en" />} />
+        <Route path="/hi/battery-energy-storage" element={<InnerPage pageKey="battery-energy-storage" lang="hi" />} />
+        <Route path="/solar-epc" element={<InnerPage pageKey="solar-epc" lang="en" />} />
+        <Route path="/hi/solar-epc" element={<InnerPage pageKey="solar-epc" lang="hi" />} />
+        <Route
+          path="/contact"
+          element={
+            <InnerPage
+              pageKey="contact"
+              lang="en"
+              formData={formData}
+              setFormData={setFormData}
+              isSent={isSent}
+              setIsSent={setIsSent}
+            />
+          }
         />
-
-        <WhatWeDoSection t={t} />
-
-        <ExecutionSection t={t} />
-
-        <PartnersSection t={t} />
-
-        <ContactSection
-          t={t}
-          formData={formData}
-          isSent={isSent}
-          isSubmitting={isSubmitting}
-          onInputChange={handleInputChange}
-          onSubmit={handleSubmit}
-          whatsAppHref={getWhatsAppLink()}
+        <Route
+          path="/hi/contact"
+          element={
+            <InnerPage
+              pageKey="contact"
+              lang="hi"
+              formData={formData}
+              setFormData={setFormData}
+              isSent={isSent}
+              setIsSent={setIsSent}
+            />
+          }
         />
-      </main>
+        <Route path="/privacy" element={<InnerPage pageKey="privacy" lang="en" />} />
+        <Route path="/hi/privacy" element={<InnerPage pageKey="privacy" lang="hi" />} />
+        <Route path="*" element={<InnerPage pageKey="not-found" lang={lang} />} />
+      </Routes>
 
-      <Footer t={t} />
+      <Footer lang={lang} />
       <FloatingScrollbar />
     </>
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <ScrollManager />
+    <AppShell />
+  </BrowserRouter>
+);
