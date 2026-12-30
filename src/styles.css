@@ -13,9 +13,9 @@
   --border-dark: rgba(246, 244, 239, 0.16);
   --white: #FFFFFF;
 
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Sora', Arial, sans-serif;
+  --font-sans: 'Inter', Arial, sans-serif;
+  --font-mono: 'Inter', Arial, sans-serif;
   --font-devanagari: 'Noto Sans Devanagari', sans-serif;
 
   --header-h: 72px;
@@ -281,7 +281,7 @@ html[lang='hi'] .spc-lifecycle-row-title-wrap h3 {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background-color: #161614;
+  background-color: #202020;
   color: var(--bg-paper);
   display: flex;
   flex-direction: column;
@@ -1664,7 +1664,7 @@ html[lang='hi'] .spc-lifecycle-row-title-wrap h3 {
 }
 
 .spc-form-dropzone:hover {
-  background-color: #EAE6DC;
+  background-color: #EFECE6;
 }
 
 .spc-form-error {
@@ -1952,7 +1952,7 @@ html[lang='hi'] .spc-lifecycle-row-title-wrap h3 {
 .spc-pinned-slide-dim {
   position: absolute;
   inset: 0;
-  background-color: #10100F;
+  background-color: #202020;
   opacity: 0;
   z-index: 3;
   pointer-events: none;
@@ -2310,7 +2310,7 @@ html[lang='hi'] .spc-lifecycle-row-title-wrap h3 {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: #D1B27A;
+  color: #8D7243;
 }
 
 .spc-lifecycle-caption-title {
@@ -2733,7 +2733,7 @@ textarea {
   aspect-ratio: 16 / 10;
   width: 100%;
   overflow: hidden;
-  background-color: #161614;
+  background-color: #202020;
   margin-bottom: 18px;
 }
 
@@ -3110,5 +3110,232 @@ main.spc-page {
     width: 1.5px;
     height: auto;
     flex: 1;
+  }
+}
+
+/* Official Brand Logo Lockup Artwork Sizing (preserves 1381:697 ratio & clear space) */
+.spc-brand-lockup-img {
+  display: block;
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+.spc-footer-logo .spc-brand-lockup-img {
+  height: 64px;
+}
+
+.spc-preloader-logo .spc-brand-lockup-img {
+  height: 76px;
+}
+
+@media (max-width: 400px) {
+  .spc-brand-lockup-img {
+    height: 38px;
+  }
+}
+
+/* ==========================================================================
+   NEW CLIENT CONTENT BLOCKS (Strictly Matched to Existing Brand Tokens)
+   ========================================================================== */
+
+.spc-ledger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.spc-editorial-band {
+  padding: clamp(56px, 7vw, 96px) 0;
+  background-color: var(--bg-surface);
+}
+
+.spc-editorial-copy {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-ink);
+  margin: 0 0 20px;
+}
+
+/* Distribution: Brands we work with (text-only table) */
+.spc-brands-section {
+  padding: clamp(48px, 6vw, 80px) 0;
+  background-color: var(--bg-surface);
+}
+
+.spc-brands-table {
+  margin-top: 28px;
+  border-top: 1px solid var(--border-line);
+}
+
+.spc-brands-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-line);
+  align-items: baseline;
+}
+
+.spc-brands-head {
+  color: var(--text-secondary);
+}
+
+.spc-brands-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-ink);
+}
+
+.spc-brands-cat {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 639px) {
+  .spc-brands-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* EPC: Choose the scope you need */
+.spc-epc-scopes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: 40px;
+}
+
+.spc-epc-scope-item {
+  border-top: 1px solid var(--border-line);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 767px) {
+  .spc-epc-scopes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contact: Conditional fields & EPC support flags */
+.spc-conditional-block {
+  padding: 24px;
+  background-color: var(--bg-surface);
+  border-left: 2px solid var(--accent-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.spc-flag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 6px;
+}
+
+.spc-flag-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-ink);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.spc-flag-item input[type='checkbox'] {
+  accent-color: var(--accent-gold);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+select.spc-form-input {
+  appearance: auto;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+/* ==========================================================================
+   DEVANAGARI (/hi/*) TYPOGRAPHY & WRAPPING POLISH
+   ========================================================================== */
+html[lang='hi'] .spc-telemetry,
+html[lang='hi'] .spc-nav-link,
+html[lang='hi'] .spc-dropdown-trigger,
+html[lang='hi'] .spc-form-label,
+html[lang='hi'] .spc-arch-btn,
+html[lang='hi'] .spc-lang-btn,
+html[lang='hi'] .spc-mobile-lang,
+html[lang='hi'] .spc-mobile-menu-btn,
+html[lang='hi'] .spc-mobile-link,
+html[lang='hi'] .spc-lifecycle-row-cta,
+html[lang='hi'] .spc-cross-link,
+html[lang='hi'] .spc-pinned-tag,
+html[lang='hi'] .spc-cursor-label,
+html[lang='hi'] .spc-form-error,
+html[lang='hi'] .spc-subpage-ledger-spec-text {
+  font-family: var(--font-devanagari), var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.45;
+}
+
+html[lang='hi'] .spc-mask-line-wrap {
+  padding-top: 0.08em;
+  padding-bottom: 0.14em;
+}
+
+html[lang='hi'] .spc-dropdown-menu {
+  width: 320px;
+}
+
+html[lang='hi'] .spc-dropdown-item {
+  font-family: var(--font-devanagari), var(--font-sans);
+  line-height: 1.45;
+}
+
+html[lang='hi'] .spc-kinetic-display,
+html[lang='hi'] .spc-kinetic-outline {
+  font-family: var(--font-devanagari), var(--font-display);
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+html[lang='hi'] .spc-kinetic-outline {
+  -webkit-text-stroke: 0.75px rgba(32, 32, 32, 0.34);
+}
+
+html[lang='hi'] .spc-subpage-ledger-spec-text {
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+html[lang='hi'] .spc-form-error {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+html[lang='hi'] .spc-spatial-h1,
+html[lang='hi'] .spc-section-h2,
+html[lang='hi'] .spc-pinned-slide-h2 {
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 960px) and (max-width: 1140px) {
+  html[lang='hi'] .spc-nav-desktop {
+    gap: 18px;
+  }
+  html[lang='hi'] .spc-lang-switch {
+    padding-left: 12px;
+  }
+  html[lang='hi'] .spc-arch-btn {
+    padding: 0 18px;
   }
 }

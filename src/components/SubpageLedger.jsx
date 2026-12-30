@@ -19,7 +19,13 @@ const LedgerImage = ({ src, alt, className }) => {
   );
 };
 
-export default function SubpageLedger({ items = [], navigate, ButtonComponent }) {
+export default function SubpageLedger({
+  items = [],
+  navigate,
+  ButtonComponent,
+  specLabel = 'SPECIFICATION REQUIRED',
+  cursorLabel = 'VIEW',
+}) {
   const [hoveredId, setHoveredId] = useState(null);
 
   return (
@@ -38,7 +44,7 @@ export default function SubpageLedger({ items = [], navigate, ButtonComponent })
             <div className="spc-col-1-5 spc-ledger-media-col">
               <div
                 className={`spc-depth-plate-wrap ${reverse ? 'is-portrait-shift' : ''}`}
-                data-cursor="VIEW"
+                data-cursor={cursorLabel}
               >
                 <div className="spc-depth-plate-inner">
                   <LedgerImage
@@ -65,13 +71,13 @@ export default function SubpageLedger({ items = [], navigate, ButtonComponent })
               {item.include && (
                 <div className="spc-ledger-stagger spc-subpage-ledger-spec">
                   <div className="spc-telemetry" style={{ color: BRAND_ACCENT }}>
-                    SPECIFICATION REQUIRED
+                    {specLabel}
                   </div>
                   <div className="spc-subpage-ledger-spec-text">{item.include}</div>
                 </div>
               )}
 
-              <div className="spc-ledger-stagger">
+              <div className="spc-ledger-stagger spc-ledger-actions">
                 <ButtonComponent
                   onClick={() =>
                     navigate('contact', { service: item.service, category: item.title })
@@ -81,6 +87,15 @@ export default function SubpageLedger({ items = [], navigate, ButtonComponent })
                 >
                   {item.cta || 'Request quote'}
                 </ButtonComponent>
+                {item.secondaryLink && (
+                  <button
+                    type="button"
+                    onClick={() => navigate(item.secondaryLink.route)}
+                    className="spc-cross-link"
+                  >
+                    {item.secondaryLink.label}
+                  </button>
+                )}
               </div>
             </div>
           </article>

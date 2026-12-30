@@ -1,6 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://supergiant-wheat.vercel.app/</loc>
+    <loc>https://supergiantpower.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/hi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/about" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/hi/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/about" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/solar-distribution</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/solar-distribution" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/solar-distribution" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/solar-distribution" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/hi/solar-distribution</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/solar-distribution" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/solar-distribution" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/solar-distribution" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/solar-asset-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/solar-asset-management" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/solar-asset-management" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/solar-asset-management" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/hi/solar-asset-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/solar-asset-management" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/solar-asset-management" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/solar-asset-management" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/battery-energy-storage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/battery-energy-storage" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/battery-energy-storage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/battery-energy-storage" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/hi/battery-energy-storage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/battery-energy-storage" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/battery-energy-storage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/battery-energy-storage" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/solar-epc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/solar-epc" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/solar-epc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/solar-epc" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/hi/solar-epc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/solar-epc" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/solar-epc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/solar-epc" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/contact" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/hi/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/contact" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/privacy" />
+  </url>
+  <url>
+    <loc>https://supergiantpower.com/hi/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://supergiantpower.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://supergiantpower.com/hi/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://supergiantpower.com/privacy" />
   </url>
 </urlset>

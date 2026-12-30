@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://supergiant-wheat.vercel.app/sitemap.xml
+# Indexing remains blocked by <meta name="robots" content="noindex, nofollow" />
+# until client approves live launch on https://supergiantpower.com
+Sitemap: https://supergiantpower.com/sitemap.xml
